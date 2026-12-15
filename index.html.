@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodLoop — хорошая еда по хорошей цене</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green:#237a50;
+  --dark:#173c2b;
+  --lime:#d9f36a;
+  --bg:#f7f8f3;
+  --muted:#777f77;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#202b23;font-family:'DM Sans',Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  height:76px;background:white;border-bottom:1px solid #e9ece6;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 7%;position:sticky;top:0;z-index:5
+}
+.logo{font-size:25px;font-weight:800;color:var(--dark);letter-spacing:-1px}
+.logo span{color:var(--green)}
+.nav{display:flex;align-items:center;gap:27px}
+.nav a{color:#4b554d;text-decoration:none;font-size:14px;font-weight:600}
+.nav a:hover{color:var(--green)}
+.header-btn,.primary{
+  background:var(--green);color:white;border:0;border-radius:12px;
+  padding:12px 19px;font-weight:700
+}
+.header-btn:hover,.primary:hover{background:#185b3a}
+.hero{
+  margin:30px auto 0;max-width:1320px;padding:65px 7%;
+  border-radius:28px;background:#e8f0df;
+  display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px;
+  overflow:hidden
+}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-2.5px;margin:17px 0}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:17px;color:#667267;line-height:1.7;max-width:520px}
+.hero-actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
+.secondary{background:white;border:1px solid #dce5d8;border-radius:12px;padding:12px 19px;font-weight:700;color:var(--dark)}
+.hero-art{min-height:260px;display:flex;align-items:center;justify-content:center;position:relative}
+.food-circle{
+ width:260px;height:260px;border-radius:50%;background:#d6e8bd;
+ display:flex;align-items:center;justify-content:center;font-size:125px;
+ box-shadow:0 20px 50px #466b3320
+}
+.floating{
+ position:absolute;background:white;padding:13px 17px;border-radius:14px;
+ box-shadow:0 8px 30px #233c2515;font-weight:700;font-size:13px
+}
+.floating.one{top:22px;right:0}
+.floating.two{bottom:20px;left:0}
+main{max-width:1320px;margin:auto;padding:55px 7%}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+h2{font-size:30px;letter-spacing:-1px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px}
+.search-row{display:flex;gap:12px;margin:28px 0 19px}
+.search{
+ flex:1;min-width:0;background:white;border:1px solid #e5e9e2;
+ border-radius:13px;padding:15px 18px;outline:none
+}
+.search:focus{border-color:var(--green)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:27px}
+.filter{
+ border:1px solid #e1e6dd;background:white;color:#576158;
+ padding:10px 17px;border-radius:30px;font-size:13px;font-weight:700
+}
+.filter.active{background:var(--dark);color:white;border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+ background:white;border:1px solid #ecefe9;border-radius:19px;
+ overflow:hidden;transition:.2s
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #263e2510}
+.food-image{
+ height:175px;display:flex;align-items:center;justify-content:center;
+ font-size:76px;position:relative
+}
+.food-image.bakery{background:#f4e8d5}
+.food-image.lunch{background:#e5efdc}
+.food-image.dessert{background:#f4e0e0}
+.food-image.coffee{background:#e9e1d8}
+.discount{
+ position:absolute;top:13px;left:13px;background:#d9f36a;
+ color:#25432d;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:800
+}
+.heart{
+ position:absolute;right:13px;top:12px;width:35px;height:35px;
+ border:0;border-radius:50%;background:white;font-size:18px
+}
+.card-body{padding:17px}
+.place{font-size:12px;color:var(--muted);margin-bottom:8px}
+.card h3{margin:0 0 8px;font-size:18px}
+.description{font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.prices{display:flex;align-items:center;gap:8px}
+.price{font-size:21px;font-weight:800;color:var(--dark)}
+.old{font-size:13px;color:#a0a59e;text-decoration:line-through}
+.pickup{font-size:11px;color:#657165;margin-top:8px}
+.reserve{border:0;background:var(--green);color:white;padding:10px 13px;border-radius:10px;font-size:12px;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+.info{
+ margin-top:60px;background:var(--dark);color:white;border-radius:22px;
+ padding:35px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center
+}
+.info h2{font-size:29px}
+.info p{color:#d1ddd3;line-height:1.7}
+.info .big{font-size:65px;text-align:center}
+footer{padding:30px 7%;background:#edf0e9;color:#667267;font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.toast{
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);
+ background:var(--dark);color:white;padding:15px 22px;border-radius:12px;
+ z-index:20;transition:.3s;opacity:0
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.modal-bg{
+ display:none;position:fixed;inset:0;background:#10271999;z-index:15;
+ align-items:center;justify-content:center;padding:20px
+}
+.modal-bg.show{display:flex}
+.modal{background:white;border-radius:20px;padding:28px;width:100%;max-width:430px}
+.modal h2{font-size:24px;margin-bottom:18px}
+.modal input{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #dfe5dc;border-radius:10px}
+.modal label{font-size:13px;font-weight:700}
+.modal-actions{display:flex;gap:10px;margin-top:10px}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .hero{grid-template-columns:1fr}
+ .hero-art{min-height:220px}
+ .food-circle{width:210px;height:210px;font-size:100px}
+}
+@media(max-width:570px){
+ header{padding:0 5%;height:65px}
+ .nav a{display:none}
+ .hero{margin:15px 12px 0;padding:35px 23px}
+ main{padding:40px 15px}
+ .grid{grid-template-columns:1fr}
+ .search-row{flex-direction:column}
+ .info{grid-template-columns:1fr;padding:25px}
+ footer{padding:25px 18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Food<span>Loop</span> 🌱</div>
+  <nav class="nav">
+    <a href="#catalog">Каталог</a>
+    <a href="#about">О проекте</a>
+    <button class="header-btn" onclick="showToast('Личный кабинет появится в следующей версии!')">Войти</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">GOOD FOOD. BETTER PRICES. LESS WASTE.</div>
+    <h1>Хорошая еда.<br><span>Выгодная цена.</span></h1>
+    <p>Находи вкусную еду из кафе и пекарен рядом с собой со скидками. Покупай выгоднее и помогай сокращать пищевые отходы.</p>
+    <div class="hero-actions">
+      <button class="primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Найти еду →</button>
+      <button class="secondary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Как это работает</button>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="food-circle">🥐</div>
+    <div class="floating one">💚 Меньше отходов</div>
+    <div class="floating two">🏷️ Скидки до 50%</div>
+  </div>
+</section>
+
+<main>
+<section id="catalog">
+  <div class="section-top">
+    <div>
+      <h2>Еда рядом с тобой</h2>
+      <div class="sub">Выгодные предложения от местных заведений</div>
+    </div>
+    <div class="sub" id="count">6 предложений</div>
+  </div>
+
+  <div class="search-row">
+    <input class="search" id="search" placeholder="🔍  Найти круассан, кафе или блюдо..." oninput="render()">
+    <button class="secondary" onclick="document.getElementById('search').value='';render()">Сбросить</button>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-category="all" onclick="setFilter('all',this)">Все предложения</button>
+    <button class="filter" data-category="bakery" onclick="setFilter('bakery',this)">🥐 Выпечка</button>
+    <button class="filter" data-category="lunch" onclick="setFilter('lunch',this)">🥗 Готовая еда</button>
+    <button class="filter" data-category="dessert" onclick="setFilter('dessert',this)">🍰 Десерты</button>
+    <button class="filter" data-category="coffee" onclick="setFilter('coffee',this)">☕ Кофе</button>
+  </div>
+
+  <div class="grid" id="products"></div>
+</section>
+
+<section class="info" id="about">
+  <div>
+    <div class="eyebrow" style="color:#d9f36a">ПОЧЕМУ FOODLOOP?</div>
+    <h2>Еда заслуживает второго шанса.</h2>
+    <p>Каждый день в заведениях остаются продукты, которые ещё можно безопасно продать. FoodLoop помогает находить покупателей для такой еды, а людям — покупать её дешевле.</p>
+    <button class="secondary" onclick="showToast('Спасибо за интерес к FoodLoop!')">Узнать больше</button>
+  </div>
+  <div class="big">🌍 ♻️ 🥗</div>
+</section>
+</main>
+
+<footer>
+  <div><strong>FoodLoop</strong> — Good food. Better prices. Less waste.</div>
+  <div>Демонстрационная версия проекта · 2026</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h2>Забронировать предложение</h2>
+    <p id="modal-product" class="sub"></p>
+    <label>Ваше имя</label>
+    <input id="buyer-name" placeholder="Как к вам обращаться?">
+    <label>Телефон или электронная почта</label>
+    <input id="buyer-contact" placeholder="Контакт для связи">
+    <div class="modal-actions">
+      <button class="primary" onclick="confirmOrder()">Подтвердить</button>
+      <button class="secondary" onclick="closeModal()">Отмена</button>
+    </div>
+    <p class="sub">Это демонстрация бронирования. Реальный заказ пока не создаётся.</p>
+  </div>
+</div>
+
+<script>
+const products = [
+ {id:1,name:'Круассан с миндалём',place:'Пекарня «Утро»',description:'Свежая выпечка, оставшаяся к концу дня.',price:120,old:200,discount:40,category:'bakery',emoji:'🥐',time:'Забрать до 20:00'},
+ {id:2,name:'Сэндвич с курицей',place:'Coffee Point',description:'Сытный сэндвич с курицей и свежими овощами.',price:170,old:280,discount:39,category:'lunch',emoji:'🥪',time:'Забрать до 19:30'},
+ {id:3,name:'Набор пирожных',place:'Кондитерская «Сладко»',description:'Ассорти десертов в одном наборе.',price:220,old:400,discount:45,category:'dessert',emoji:'🧁',time:'Забрать до 21:00'},
+ {id:4,name:'Булочка с корицей',place:'Пекарня «Утро»',description:'Ароматная булочка с корицей и глазурью.',price:90,old:150,discount:40,category:'bakery',emoji:'🥮',time:'Забрать до 20:00'},
+ {id:5,name:'Обед дня',place:'Green Kitchen',description:'Готовое блюдо с овощами и гарниром.',price:250,old:390,discount:36,category:'lunch',emoji:'🥗',time:'Забрать до 18:30'},
+ {id:6,name:'Десерт и кофе',place:'Coffee Point',description:'Небольшой сладкий набор к чашке кофе.',price:160,old:260,discount:38,category:'coffee',emoji:'☕',time:'Забрать до 19:30'}
+];
+
+let currentFilter='all';
+let selectedProduct=null;
+let favorites=[];
+
+function render(){
+ const query=document.getElementById('search').value.toLowerCase();
+ const filtered=products.filter(p=>{
+  const matchesCategory=currentFilter==='all'||p.category===currentFilter;
+  const matchesSearch=(p.name+' '+p.place+' '+p.description).toLowerCase().includes(query);
+  return matchesCategory&&matchesSearch;
+ });
+ document.getElementById('count').textContent=filtered.length+' предложений';
+ const container=document.getElementById('products');
+ if(!filtered.length){
+  container.innerHTML='<div class="empty">Ничего не найдено. Попробуй изменить поиск.</div>';
+  return;
+ }
+ container.innerHTML=filtered.map(p=>`
+ <article class="card">
+  <div class="food-image ${p.category}">
+   <span class="discount">−${p.discount}%</span>
+   <span>${p.emoji}</span>
+   <button class="heart" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?'❤️':'♡'}</button>
+  </div>
+  <div class="card-body">
+   <div class="place">📍 ${p.place}</div>
+   <h3>${p.name}</h3>
+   <div class="description">${p.description}</div>
+   <div class="card-bottom">
+    <div class="prices"><span class="price">${p.price} ₽</span><span class="old">${p.old} ₽</span></div>
+    <button class="reserve" onclick="openModal(${p.id})">Забрать</button>
+   </div>
+   <div class="pickup">🕒 ${p.time}</div>
+  </div>
+ </article>`).join('');
+}
+
+function setFilter(category,button){
+ currentFilter=category;
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ render();
+}
+
+function toggleFavorite(id){
+ if(favorites.includes(id)){
+  favorites=favorites.filter(x=>x!==id);
+  showToast('Удалено из избранного');
+ }else{
+  favorites.push(id);
+  showToast('Добавлено в избранное ❤️');
+ }
+ render();
+}
+
+function openModal(id){
+ selectedProduct=products.find(p=>p.id===id);
+ document.getElementById('modal-product').textContent=
+ selectedProduct.name+' · '+selectedProduct.price+' ₽ · '+selectedProduct.place;
+ document.getElementById('modal').classList.add('show');
+}
+function closeModal(){
+ document.getElementById('modal').classList.remove('show');
+}
+function confirmOrder(){
+ const name=document.getElementById('buyer-name').value.trim();
+ const contact=document.getElementById('buyer-contact').value.trim();
+ if(!name||!contact){
+  showToast('Заполни имя и контакт');
+  return;
+ }
+ closeModal();
+ showToast('Демонстрационная заявка оформлена. Спасибо, '+name+'!');
+ document.getElementById('buyer-name').value='';
+ document.getElementById('buyer-contact').value='';
+}
+function showToast(message){
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.classList.add('show');
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2800);
+}
+render();
+</script>
+</body>
+</html>
